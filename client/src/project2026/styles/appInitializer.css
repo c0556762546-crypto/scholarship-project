@@ -1,0 +1,29 @@
+/* ============================================================
+   ScholarStep — App Initializer / Loading Screen
+   src/styles/appInitializer.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&display=swap');
+
+.loading-screen {
+  @apply min-h-screen flex flex-col items-center justify-center bg-slate-50;
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+}
+
+.loading-screen p {
+  @apply text-slate-400 text-sm font-semibold mt-4 tracking-wide;
+}
+
+/* ── Spinner — מוזרק אוטומטית לפני ה-<p> דרך ::before ── */
+.loading-screen::before {
+  content: '';
+  @apply block w-10 h-10 rounded-full;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  animation: app-spin 0.75s linear infinite;
+}
+
+@keyframes app-spin {
+  to { transform: rotate(360deg); }
+}

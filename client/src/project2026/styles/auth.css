@@ -1,0 +1,280 @@
+/* ============================================================
+   ScholarStep — Auth Styles (SignIn + SignUp)
+   src/styles/auth/auth.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Wrapper ────────────────────────────────────────────── */
+.auth-wrapper {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f0f4ff 0%, #e8f0fe 50%, #dbeafe 100%);
+  padding: 32px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* רקע blob */
+.auth-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.auth-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(30,58,95,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── Card (מחליף את rec-prism) ──────────────────────────── */
+.auth-card {
+  background: white;
+  border-radius: 24px;
+  padding: 48px 40px 40px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+
+  /* אפקט עומק — דומה ל-prism המקורי */
+  box-shadow:
+    0 0 0 1px rgba(30,58,95,0.06),
+    0 4px 16px rgba(30,58,95,0.08),
+    0 16px 48px rgba(30,58,95,0.12),
+    0 32px 80px rgba(30,58,95,0.08);
+
+  animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* פס צבע בראש הכרטיס */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1e3a5f 0%, #2563eb 100%);
+  border-radius: 24px 24px 0 0;
+}
+
+/* ── Card Header ────────────────────────────────────────── */
+.auth-header {
+  text-align: right;
+  margin-bottom: 32px;
+}
+
+.auth-logo-row {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.auth-logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(30,58,95,0.25);
+}
+
+.auth-logo-icon svg {
+  color: white;
+  width: 16px;
+  height: 16px;
+}
+
+.auth-logo-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e3a5f;
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ── Floating Label Inputs ──────────────────────────────── */
+.field-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.field-wrapper input {
+  width: 100%;
+  height: 52px;
+  padding: 18px 16px 6px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Heebo', sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: all 0.2s ease;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.field-wrapper input:focus {
+  border-color: #2563eb;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.field-wrapper input.input-error {
+  border-color: #ef4444;
+  background: #fff8f8;
+}
+
+.field-wrapper input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Floating Label */
+.field-wrapper label {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #94a3b8;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 500;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+/* כשיש תוכן — label עולה למעלה */
+.field-wrapper input:not(:placeholder-shown) + label,
+.field-wrapper input:focus + label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 11px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.field-wrapper input.input-error:not(:placeholder-shown) + label,
+.field-wrapper input.input-error:focus + label {
+  color: #ef4444;
+}
+
+/* Error Message */
+.error-message {
+  font-size: 12px;
+  color: #ef4444;
+  font-weight: 500;
+  margin: 4px 4px 0;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Submit Button ──────────────────────────────────────── */
+.auth-submit-btn {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(30, 58, 95, 0.28);
+  margin-top: 4px;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.36);
+}
+
+.auth-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Footer link (sign up / sign in) ────────────────────── */
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.auth-footer-link {
+  color: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.auth-footer-link:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.auth-divider {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}

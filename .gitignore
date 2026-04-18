@@ -1,0 +1,14 @@
+# Ignore node_modules in all subfolders
+**/node_modules/
+
+# Ignore environment variables
+.env
+.env.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build folders
+build/
+dist/

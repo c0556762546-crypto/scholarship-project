@@ -1,0 +1,283 @@
+/* ============================================================
+   ScholarStep — Status Page Styles
+   src/styles/status/status.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+.status-page {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 40px 16px;
+}
+
+/* ── Page Title ─────────────────────────────────────────── */
+.status-page-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 24px;
+  text-align: right;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-year-badge {
+  font-size: 13px;
+  font-weight: 600;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* ── Status Card ────────────────────────────────────────── */
+.status-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(30,58,95,0.07), 0 8px 32px rgba(30,58,95,0.06);
+  border: 1px solid #f1f5f9;
+  max-width: 580px;
+  margin: 0 auto;
+  animation: fadeInUp 0.5s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Status Top Bar ─────────────────────────────────────── */
+.status-top-bar {
+  height: 6px;
+  width: 100%;
+}
+.status-top-bar.approved  { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.status-top-bar.rejected  { background: linear-gradient(90deg, #dc2626, #ef4444); }
+.status-top-bar.submitted { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.status-top-bar.draft     { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.status-top-bar.waiting   { background: linear-gradient(90deg, #0891b2, #38bdf8); }
+
+/* ── Card Body ──────────────────────────────────────────── */
+.status-card-body {
+  padding: 28px 32px 32px;
+}
+
+/* ── Status Header Row ──────────────────────────────────── */
+.status-header-row {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.status-badge {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.status-badge.approved  { background: #f0fdf4; color: #16a34a; }
+.status-badge.rejected  { background: #fef2f2; color: #dc2626; }
+.status-badge.submitted { background: #eff6ff; color: #2563eb; }
+.status-badge.draft     { background: #fffbeb; color: #d97706; }
+.status-badge.waiting   { background: #f0f9ff; color: #0891b2; }
+
+.status-badge-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.status-updated {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ── Info Section ───────────────────────────────────────── */
+.status-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.status-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.status-info-item {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: right;
+}
+
+.status-info-label {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.status-info-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+/* ── Rejection Box ──────────────────────────────────────── */
+.rejection-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: right;
+}
+
+.rejection-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #dc2626;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+}
+
+.rejection-reason {
+  font-size: 14px;
+  color: #7f1d1d;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.appeal-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.appeal-btn:hover { background: #b91c1c; transform: translateY(-1px); }
+
+.appeal-textarea {
+  width: 100%;
+  min-height: 96px;
+  border: 1.5px solid #fca5a5;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  resize: vertical;
+  outline: none;
+  background: white;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+.appeal-textarea:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.1); }
+
+.appeal-submit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.appeal-submit-btn:hover { background: #1d4ed8; }
+.appeal-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Draft warning box ──────────────────────────────────── */
+.draft-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #92400e;
+  text-align: right;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Loading / Empty States ─────────────────────────────── */
+.status-state-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.status-empty-card {
+  background: white;
+  border-radius: 20px;
+  padding: 48px 40px;
+  box-shadow: 0 2px 16px rgba(30,58,95,0.07);
+  max-width: 400px;
+}
+
+.status-empty-icon { font-size: 48px; margin-bottom: 16px; }
+
+.status-empty-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.status-empty-desc {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.status-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

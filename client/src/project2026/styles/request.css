@@ -1,0 +1,947 @@
+/* ============================================================
+   ScholarStep — Multi Step Form Styles
+   src/styles/request/request.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Variables ──────────────────────────────────────────── */
+:root {
+  --navy:       #1e3a5f;
+  --blue:       #2563eb;
+  --blue-light: #dbeafe;
+  --blue-mid:   #93c5fd;
+  --bg:         #f8fafc;
+  --card:       #ffffff;
+  --border:     #e2e8f0;
+  --text:       #0f172a;
+  --muted:      #64748b;
+  --subtle:     #94a3b8;
+  --green:      #16a34a;
+  --green-bg:   #f0fdf4;
+  --green-brd:  #bbf7d0;
+  --yellow:     #d97706;
+  --yellow-bg:  #fffbeb;
+  --yellow-brd: #fde68a;
+  --red:        #dc2626;
+  --red-bg:     #fef2f2;
+  --red-brd:    #fecaca;
+  --radius-sm:  8px;
+  --radius:     14px;
+  --radius-lg:  20px;
+  --shadow-sm:  0 1px 4px rgba(30,58,95,0.07);
+  --shadow:     0 4px 16px rgba(30,58,95,0.1);
+  --shadow-lg:  0 12px 40px rgba(30,58,95,0.14);
+}
+
+/* ── Layout Wrapper ─────────────────────────────────────── */
+.request-page-wrapper {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 40px 16px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.request-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+/* פס צבע בראש */
+.request-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+}
+
+/* ── Multi Step Form ────────────────────────────────────── */
+.multi-step-form {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  padding: 28px 32px 32px;
+}
+
+/* ── Locked Banner ──────────────────────────────────────── */
+.locked-banner {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--yellow-bg);
+  border: 1px solid var(--yellow-brd);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.locked-banner.guest-mode {
+  background: #eff6ff;
+  border-color: var(--blue-mid);
+}
+
+.locked-banner.expired {
+  background: var(--red-bg);
+  border-color: var(--red-brd);
+}
+
+.lock-icon {
+  color: var(--yellow);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.locked-banner.guest-mode .lock-icon { color: var(--blue); }
+.locked-banner.expired    .lock-icon { color: var(--red); }
+
+.locked-text {
+  text-align: right;
+  flex: 1;
+}
+
+.locked-text strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.locked-text p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Step Indicator ─────────────────────────────────────── */
+.step-indicator {
+  display: flex;
+  flex-direction: row; /* שיניתי מ-row-reverse ל-row */
+  justify-content: space-between; /* זה יפרוס אותם מקצה לקצה */
+  align-items: center;
+  position: relative;
+  margin-bottom: 32px;
+  padding: 0 20px; /* תואם ל-right של הפס */
+  direction: rtl;  /* מוודא שהסדר מתחיל מימין */
+}
+
+/* קו רקע אחורי */
+.step-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  left: 20px;
+  height: 2px;
+  background: var(--border);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.progress-line {
+  position: absolute !important;
+  top: 50% !important;
+  right: 20px !important; /* שונה מ-left ל-right */
+  left: auto !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--navy) 100%) !important;
+  transform: translateY(-50%) !important;
+  z-index: 1 !important;
+  transition: width 0.4s ease !important;
+  border-radius: 2px !important;
+}
+.step-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  margin: 0 -1px;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.step-btn.active {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-color: var(--blue);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+  transform: scale(1.15);
+}
+
+.step-btn.completed {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green);
+  font-size: 13px; /* מבטיח שהמספר יופיע */
+}
+
+.step-btn.completed::after {
+  content: none !important; /* מבטל את ה-V */
+}
+
+.step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Step Content ────────────────────────────────────────── */
+.step-content {
+  margin-bottom: 24px;
+}
+
+/* ── Form Section (shared by all steps) ─────────────────── */
+.form-section {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+}
+
+.form-section h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--blue-light);
+}
+
+.form-section h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 20px 0 12px;
+}
+
+.form-section h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 16px 0 6px;
+}
+
+/* ── Labels + Inputs ────────────────────────────────────── */
+.form-section label,
+.form-section > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 14px 0 6px;
+  text-align: right;
+}
+
+.form-section input,
+.form-section select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'Heebo', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  direction: rtl;
+  text-align: right;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+  border-color: var(--blue);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-section input:disabled,
+.form-section select:disabled {
+  background: #f1f5f9;
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.form-section select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  padding-left: 36px;
+}
+
+.error-input {
+  border-color: var(--red) !important;
+  background: var(--red-bg) !important;
+}
+
+.error-input:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.error-text {
+  display: block;
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 500;
+  margin: 4px 2px 0;
+  text-align: right;
+}
+
+/* ── Input Field (zip wrapper) ──────────────────────────── */
+.input-field {
+  margin-top: 14px;
+}
+
+.zip-input-wrapper {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 10px;
+  align-items: center;
+}
+
+.zip-input-wrapper input {
+  flex: 1;
+}
+
+.zip-input-wrapper a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.zip-input-wrapper a:hover { color: var(--navy); text-decoration: underline; }
+
+/* ── Sibling Cards ──────────────────────────────────────── */
+.sibling-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: white;
+  transition: box-shadow 0.2s;
+}
+
+.sibling-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.sibling-header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.sibling-header:hover { background: var(--blue-light); }
+
+.sibling-content {
+  padding: 16px 16px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sibling-content label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+.sibling-content input {
+  height: 42px;
+  font-size: 13px;
+}
+
+.remove-btn {
+  margin-top: 14px;
+  padding: 8px 16px;
+  background: var(--red-bg);
+  border: 1px solid var(--red-brd);
+  color: var(--red);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-end;
+}
+
+.remove-btn:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+
+.add-btn {
+  width: 100%;
+  height: 42px;
+  margin-top: 10px;
+  background: white;
+  border: 1.5px dashed var(--blue-mid);
+  color: var(--blue);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: var(--blue-light);
+  border-color: var(--blue);
+}
+
+/* ── File Upload ────────────────────────────────────────── */
+.file-upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s;
+}
+
+.file-upload-field:hover {
+  border-color: var(--blue-mid);
+}
+
+.file-upload-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 !important;
+}
+
+.file-upload-field input[type="file"] {
+  height: auto;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: var(--muted);
+  box-shadow: none !important;
+}
+
+.file-upload-field input[type="file"]:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.file-upload-field small { font-size: 12px; color: var(--subtle); }
+
+.file-upload-field a {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  background: var(--green-bg);
+  border: 1px solid var(--green-brd);
+  padding: 5px 12px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+/* ── Navigation Buttons ─────────────────────────────────── */
+.step-navigation {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-btn {
+  height: 46px;
+  padding: 0 28px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  border: none;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.28);
+  flex: 1;
+}
+
+.next-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37,99,235,0.36);
+}
+
+.prev-btn {
+  background: white;
+  color: var(--navy);
+  border: 2px solid var(--border);
+  min-width: 100px;
+}
+
+.prev-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* מחיקת טיוטה */
+.delete-draft-btn {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  color: var(--red);
+  border: 1.5px solid var(--red-brd);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.delete-draft-btn:hover {
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+
+/* ══════════════════════════════════════════════════════════
+   DETAILS / SUMMARY PAGE
+══════════════════════════════════════════════════════════ */
+
+.summary-page {
+  font-family: 'Heebo', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+.summary-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.summary-header h1 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 0;
+}
+
+.print-btn {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Heebo', sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.print-btn:hover {
+  border-color: var(--blue-mid);
+  color: var(--blue);
+}
+
+/* ── Summary Sections ───────────────────────────────────── */
+.summary-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.summary-section h3 {
+  /* font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--blue-light);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px; */
+ 
+  display: flex;
+  flex-direction: row; /* שינוי ל-row כי ה-RTL כבר הופך את הכיוון */
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start; /* מצמיד לימין */
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--blue-light);
+ 
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  direction: rtl;
+}
+
+@media (max-width: 480px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+.info-item {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+.info-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--subtle);
+  /* white-space: nowrap; */
+  /* flex-shrink: 0; */
+min-width: fit-content;
+}
+/* .info-label::after {
+  content: ":"; /* מוסיף נקודתיים באופן אוטומטי בסוף הלייבל */
+/* } */ 
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  /* word-break: break-word; */
+ 
+}
+
+/* ── Submission Area ────────────────────────────────────── */
+.submission-area {
+  background: var(--blue-light);
+  border: 1.5px solid var(--blue-mid);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 8px;
+}
+
+.confirm-wrapper {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.confirm-wrapper input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.confirm-wrapper label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  margin: 0 !important;
+}
+
+.error-message {
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.submit-final-btn {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 800;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.28);
+}
+
+.submit-final-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.36);
+}
+
+.submit-final-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── View Only Footer ───────────────────────────────────── */
+.view-footer {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.view-note {
+  font-size: 13px;
+  color: var(--subtle);
+  font-style: italic;
+  margin: 0;
+}
+
+.back-btn {
+  height: 42px;
+  padding: 0 24px;
+  background: white;
+  color: var(--navy);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ── Loading ────────────────────────────────────────────── */
+.loading {
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+  padding: 40px 0;
+  font-family: 'Heebo', sans-serif;
+}
+
+/* ── Print ──────────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  .request-page-wrapper { padding: 0; background: white; }
+  .request-card { box-shadow: none; border: none; }
+  .multi-step-form { padding: 0; }
+  .step-indicator, .step-navigation, .locked-banner { display: none !important; }
+  .summary-section { break-inside: avoid; }
+}
+
+/* סידור מכולת המיקוד */
+.zip-input-container {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.zip-input-wrapper {
+  display: flex;
+  flex-direction: row; /* שינוי ל-row רגיל כי ה-direction הוא RTL */
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.zip-input-wrapper input {
+  flex: 1; /* לוקח את כל המקום הפנוי */
+  margin: 0 !important; /* מבטל מרווחים עודפים */
+}
+
+.zip-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 12px;
+  background: var(--blue-light);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.zip-link:hover {
+  background: var(--blue-mid);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+/* ביטול הלייבל הישן אם השתמשת ב-h4 */
+.input-field label {
+  display: none;
+}
+
+.existing-file-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--green-bg);
+    border: 1px solid var(--green-brd);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+}
+
+.status-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.view-link {
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: underline;
+    margin-right: auto; /* דוחף לשמאל */
+}
+
+.replace-note {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.uploading-spinner {
+    font-size: 12px;
+    color: var(--blue);
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.email-suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 1000;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+.email-suggestions-dropdown li {
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    direction: ltr;
+}
+
+.email-suggestions-dropdown li:hover {
+    background-color: #f0f0f0;
+}
+/* תיבת העלאה מעוצבת יותר */
+.bank-upload-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f0f7ff; /* כחול בנקאי עדין */
+    border: 1px solid #d1e3f8;
+    border-radius: 12px;
+}
+
+.upload-info {
+    font-size: 12px;
+    color: #5c7185;
+    margin-bottom: 12px;
+}
+
+/* הדגשת שדות ה-Select */
+.account-form select {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.account-form select:disabled {
+    background-color: #f5f5f5;
+    color: #b5b5b5;
+}
+
+/* ריווח בין לייבלים */
+.account-form label {
+    margin-top: 18px;
+    color: #1a2e44;
+}

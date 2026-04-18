@@ -1,0 +1,263 @@
+/* ============================================================
+   ScholarStep — History & RequestView Styles
+   src/styles/history.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Base font ───────────────────────────────────────────── */
+.min-h-screen,
+.history-card,
+.history-card *,
+.icon-back-btn,
+.copy-action-button,
+.view-status-title,
+.history-primary-btn {
+  font-family: 'Heebo', sans-serif;
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.history-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: history-spin 0.75s linear infinite;
+}
+@keyframes history-spin { to { transform: rotate(360deg); } }
+
+/* ── Page Badge ──────────────────────────────────────────── */
+.history-page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: white;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(30, 58, 95, 0.22);
+}
+
+/* ── Primary Button ──────────────────────────────────────── */
+.history-primary-btn {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(30, 58, 95, 0.22);
+  transition: all 0.2s ease;
+}
+.history-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.32);
+}
+
+/* ── Section Label ───────────────────────────────────────── */
+.history-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.history-section-label--accent {
+  color: #2563eb;
+}
+
+/* ── Count Badge ─────────────────────────────────────────── */
+.history-count-badge {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 9px;
+  border-radius: 999px;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.history-card {
+  position: relative;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.history-card:hover {
+  box-shadow: 0 6px 24px rgba(30, 58, 95, 0.1);
+  transform: translateY(-2px);
+}
+.history-card--expired {
+  opacity: 0.85;
+}
+.history-card--expired:hover {
+  transform: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Accent Strip ────────────────────────────────────────── */
+.history-card-accent {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 18px 18px 0;
+}
+.history-card-accent--draft    { background: #f59e0b; }
+.history-card-accent--waiting  { background: #3b82f6; }
+.history-card-accent--approved { background: #22c55e; }
+.history-card-accent--rejected { background: #ef4444; }
+.history-card-accent--submitted{ background: #6366f1; }
+
+/* ── Year Bubble ─────────────────────────────────────────── */
+.history-year-bubble {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+}
+.history-year-bubble--expired {
+  background: #f1f5f9;
+  box-shadow: none;
+}
+.history-year-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #93c5fd;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.history-year-bubble--expired .history-year-label { color: #94a3b8; }
+.history-year-number {
+  font-size: 15px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+.history-year-bubble--expired .history-year-number { color: #94a3b8; }
+
+/* ── Status Chip ─────────────────────────────────────────── */
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.history-chip--draft     { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.history-chip--waiting   { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.history-chip--approved  { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.history-chip--rejected  { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.history-chip--submitted { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+.history-chip--expired   { background: #f8fafc; color: #94a3b8; border-color: #e2e8f0; }
+
+/* ── Card Button ─────────────────────────────────────────── */
+.history-card-btn {
+  flex-shrink: 0;
+  padding: 9px 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.history-card-btn--edit {
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  border: none;
+  box-shadow: 0 3px 12px rgba(30, 58, 95, 0.22);
+}
+.history-card-btn--edit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(30, 58, 95, 0.32);
+}
+.history-card-btn--view {
+  background: white;
+  color: #1e3a5f;
+  border: 1.5px solid #e2e8f0;
+}
+.history-card-btn--view:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+.history-card-btn--expired {
+  background: #f8fafc;
+  color: #cbd5e1;
+  border: 1.5px solid #e2e8f0;
+  cursor: pointer;
+}
+
+/* ── RequestView: Back Button ────────────────────────────── */
+.icon-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+.icon-back-btn:hover {
+  background: #f1f5f9;
+  color: #1e3a5f;
+}
+.icon-back-btn .icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ── RequestView: Copy Button ────────────────────────────── */
+.copy-action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.copy-action-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.32);
+}
+
+/* ── RequestView: Form Viewport ──────────────────────────── */
+.form-viewport {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
